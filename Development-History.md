@@ -1,5 +1,3 @@
-# 2018
-***
 # 2017
 ### General description
 The idea of Nexpo is born. Its purpose is to replace the current internal system at ARKAD.
