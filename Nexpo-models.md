@@ -1,3 +1,128 @@
+## New Model
+
+### User
+
+```js
+const User = {
+  username: String,
+  firstName: String,
+  lastName: String,
+  email: String,
+  foodPreferences: String,
+  many_to_many: {
+    roles: Role
+  }
+}
+
+const Role = {
+  type: String,
+  many_to_many: {
+    users: User
+  }
+}
+
+const CompanyRepresentative = {
+  password: String
+}
+```
+
+### Student
+
+```js
+
+const Student = {
+  resumeEn: String,
+  resumeSv: String,
+  has_one: {
+    programme: Programme
+  },
+  has_many: {
+    studentSessions: StudentSession,
+    applications: Application
+  }
+}
+```
+
+### Company
+```js
+const Company = {
+  name: String,
+  logoUrl: String,
+  description: String,
+  website: String,
+  has_many: {
+    studentSessions: StudentSession,
+    desiredProgrammes: DesiredProgramme,
+    applications: Application,
+    timeSlots: CompanyTimeSlot
+  },
+  many_to_many: {
+    jobOffers: JobOffer,
+    industries: Industry,
+  }
+}
+
+const JobOffer = {
+  type: String,
+  many_to_many: {
+    companies: Company
+  }
+}
+
+const Industry = {
+  name: String,
+  many_to_many: {
+    companies: Company
+  }
+}
+
+const CompanyTimeSlot = {
+  start: Date,
+  end: Date,
+  used: Boolean
+}
+```
+
+### Student <--> Company 
+```js
+const StudentSession = {
+  start: Date,
+  end: Date,
+  belongs_to: {
+    company: Company,
+    student: Student
+  }
+}
+
+const Programme = {
+  code: String,
+  name: String,
+  belongs_to: {
+    // None or Student?
+  }
+}
+
+const DesiredProgramme = {
+  has_one: {
+    programme: Programme,
+  },
+  belongs_to: {
+    company: Company
+  }
+}
+
+const Application = {
+  motivation: Text,
+  accepted: Boolean,
+  belongs_to: {
+    company: Company,
+    student: Student
+  }
+}
+```
+
+## Old Model
+
 ### User
 ```js
 const User = {
