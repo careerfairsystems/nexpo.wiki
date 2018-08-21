@@ -9,6 +9,7 @@ const User = {
   lastName: String,
   email: String,
   foodPreferences: String,
+  phoneNumber: String,
   many_to_many: {
     roles: Role
   }
@@ -20,41 +21,43 @@ const Role = {
     users: User
   }
 }
-
-const CompanyRepresentative = {
-  password: String
-}
 ```
 
 ### Student
 
 ```js
-
 const Student = {
   resumeEn: String,
   resumeSv: String,
-  has_one: {
-    programme: Programme
+  belongs_to: {
+    user: User
   },
+  has_one: {
+    programme: Programme,
+    hostApplication: HostApplication,
+  }
+}
+
+const Programme = {
+  code: String,
+  name: String,
   has_many: {
-    studentSessions: StudentSession,
-    applications: Application
+    students: Student
   }
 }
 ```
 
 ### Company
+
 ```js
 const Company = {
   name: String,
   logoUrl: String,
-  description: String,
+  description: Text,
   website: String,
   has_many: {
-    studentSessions: StudentSession,
-    desiredProgrammes: DesiredProgramme,
-    applications: Application,
-    timeSlots: CompanyTimeSlot
+    desiredProgrammes: 'DesiredProgramme',
+    companyAttributes: CompanyAttribute,
   },
   many_to_many: {
     jobOffers: JobOffer,
@@ -76,14 +79,18 @@ const Industry = {
   }
 }
 
-const CompanyTimeSlot = {
-  start: Date,
-  end: Date,
-  used: Boolean
+const CompanyAttribute = {
+  type: String,
+  title: String,
+  value: String,
+  belongs_to: {
+    company: Company
+  }
 }
 ```
 
-### Student <--> Company 
+### Student Session
+
 ```js
 const StudentSession = {
   start: Date,
@@ -94,32 +101,128 @@ const StudentSession = {
   }
 }
 
-const Programme = {
-  code: String,
-  name: String,
-  belongs_to: {
-    // None or Student?
-  }
-}
-
-const DesiredProgramme = {
-  has_one: {
-    programme: Programme,
-  },
-  belongs_to: {
-    company: Company
-  }
-}
-
-const Application = {
+const StudentSessionApplication = {
   motivation: Text,
-  accepted: Boolean,
+  companyApproved: Boolean,
+  studentConfirmed: Boolean,
   belongs_to: {
     company: Company,
     student: Student
   }
 }
+
+const StudentSessionTimeSlot = {
+  start: Date,
+  end: Date,
+  used: Boolean,
+  belongs_to: {
+    company: Company
+  }
+}
 ```
+
+### Host Application
+
+```js
+const HostApplication = {
+  motivation: Text,
+  shirtSize: String,
+  score: Number,
+  heardVia: String,
+  availability: String,
+  internationalStudent: Boolean,
+  driverLicense: Boolean,
+  attendKickoff: Boolean,
+  attendGasque: Boolean,
+  hasArkadExperience: Boolean,
+  has_one: {
+    hostApplicationResponse: HostApplicationResponse,
+  },
+  has_many: {
+    companies: 'HostApplicationCompany',
+    tasks: 'HostApplicationTask',
+  }
+}
+
+const HostApplicationResponse = {
+  approved: Boolean,
+  score: Number,
+  belongs_to: {
+    hostApplication: HostApplication
+  },
+  has_one: {
+    task: Task,
+    company: Company
+  }
+}
+
+const HostGroup = {
+  name: String,
+  description: Text,
+  applicationStart: Date,
+  applicationEnd: Date,
+  has_many: {
+    tasks: Task
+  }
+}
+
+const Task = {
+  name: String,
+  belongs_to: {
+    hostGroup: HostGroup
+  }
+}
+```
+
+### Event (attributes needs update)
+```js
+const Event = {
+  name: String,
+  photoUrl: String,
+  location: String,
+  language: String,
+  description: String,
+  nrofseats: Number, // name ?
+  hasFood: Boolean,
+  typeoffood: String, // ?
+  start: Date,
+  end: Date,
+  lastRegistrationDate: Date,
+  eventURL: String,
+  has_one: {
+    registeredMail: MailTemplate,
+    unregisteredMail: MailTemplate,
+    enrolledMail: MailTemplate,
+    reservMail: MailTemplate,
+  },
+  has_many: {
+    eventReservations: EventReservation
+  }
+}
+
+const EventReservation = {
+  status: String, // NOT_HANDLED, RESERV, ENROLLED
+  showedUp: Boolean,
+  additionalInformation: String,
+  belongs_to: {
+    event: Event
+  }
+}
+```
+
+### Mail template
+```js
+const MailTemplate = {
+  name: String,
+  subject: String,
+  content: Text,
+  signature: String
+}
+```
+
+<details>
+ <summary>Old Model</summary>
+<p>
 
 ## Old Model
 
@@ -436,3 +539,5 @@ const EventReservation = {
   user: User
 }
 ```
+</p>
+</details>
