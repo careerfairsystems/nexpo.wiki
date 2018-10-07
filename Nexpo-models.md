@@ -242,7 +242,6 @@ const GasqueReservation = {
   payed: Boolean,
   ocr: String,          // default: YOUR_NAME
   belongs_to: {
-    gasque: Gasque, // needed ?
     user: User
   }
 }
