@@ -210,6 +210,35 @@ const EventReservation = {
 }
 ```
 
+### Gasque
+```js
+const Gasque = {
+
+}
+```
+
+```js
+const GasqueReservation = {
+
+}
+```
+
+### Settings
+```js
+const Deadline = {
+  name: String,
+  start: Date,
+  end: Date
+}
+```
+
+```js
+const Option = {
+  name: String,
+  value: String
+}
+```
+
 ### Mail template
 ```js
 const MailTemplate = {
