@@ -29,6 +29,8 @@ const Role = {
 const Student = {
   resumeEn: String,
   resumeSv: String,
+  year: Number,
+  gender: String,
   belongs_to: {
     user: User
   },
@@ -55,6 +57,7 @@ const Company = {
   logoUrl: String,
   description: Text,
   website: String,
+  studentSessionDays: Number,
   has_many: {
     desiredProgrammes: 'DesiredProgramme',
     companyAttributes: CompanyAttribute,
@@ -188,7 +191,7 @@ const Event = {
   start: Date,
   end: Date,
   lastRegistrationDate: Date,
-  eventURL: String,
+  eventUrl: String,
   has_one: {
     registeredMail: MailTemplate,
     unregisteredMail: MailTemplate,
@@ -205,7 +208,8 @@ const EventReservation = {
   showedUp: Boolean,
   additionalInformation: String,
   belongs_to: {
-    event: Event
+    event: Event,
+    student: Student
   }
 }
 ```
@@ -213,13 +217,34 @@ const EventReservation = {
 ### Gasque
 ```js
 const Gasque = {
-
+  location: String,
+  capacity: Number,
+  buffer: Number,
+  price: Number,
+  start: Date,  // required: Please fill starttime for Banquet
+  end: Date,    // required: Please fill endtime for Banquet
+  has_one: {
+    thankyoumail: Mailtemplate,
+    reservmail: Mailtemplate,
+    paymentreceivedmail: Mailtemplate,
+    paymentinformationmail: Mailtemplate,
+    unregisteredmail: Mailtemplate,
+    seatofferedmail: Mailtemplate
+  }
 }
 ```
 
 ```js
 const GasqueReservation = {
-
+  status: String, // NOT_HANDLED, RESERV, ENROLLED
+  membership: String,   // required: Membership has to be chosen
+  drinkpackage: String, // required: Drink package has to be chosen
+  payed: Boolean,
+  ocr: String,          // default: YOUR_NAME
+  belongs_to: {
+    gasque: Gasque, // needed ?
+    user: User
+  }
 }
 ```
 
