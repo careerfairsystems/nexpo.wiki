@@ -1,3 +1,8 @@
+# 2018
+### Development
+- New models and diagrams where introduced
+- Implemented Student Sessions with users, students, companies
+
 # 2017
 ### General description
 The idea of Nexpo is born. Its purpose is to replace the current internal system at ARKAD.
