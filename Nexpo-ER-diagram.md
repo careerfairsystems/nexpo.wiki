@@ -1,3 +1,6 @@
+## New model [2019 - today]
+![ER-diagram](https://raw.githubusercontent.com/mu1664al-s/nexpo_database_doc/master/nexpo_ER.png)
+
 ## New model [2018 - today]
 https://www.lucidchart.com/invitations/accept/ce3c1f2b-1cd8-4928-a88d-649e063ddde6
 ![ER-diagram](https://www.lucidchart.com/publicSegments/view/1fc40ea3-e045-4ea5-a56e-95c71002959d/image.png)
